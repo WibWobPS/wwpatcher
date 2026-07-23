@@ -1,0 +1,9 @@
+# runtime scratch and outputs — contain uploaded apps, keystores and signed builds
+work/
+out/
+# frontend
+web/node_modules/
+web/dist/
+# python
+__pycache__/
+*.pyc
