@@ -1,0 +1,7 @@
+work/
+out/
+web/node_modules/
+web/dist/
+.git/
+**/__pycache__/
+*.pyc

@@ -74,3 +74,30 @@ web/           Vite + React + Tailwind + shadcn/ui frontend
 work/          scratch (uploads, decode dirs, keystore)
 out/           patched builds served for download
 ```
+
+## Deploying (Android-only) on Fly.io
+
+The Android toolchain runs on Linux, so the whole service can run in a container.
+iOS signing needs macOS and is unavailable in this container; the UI reports that
+and only offers Android there.
+
+The image bundles a JDK, apktool, the Android build-tools (apksigner, zipalign)
+and the built frontend. The aiohttp server serves both the API and the UI.
+
+```bash
+brew install flyctl        # or curl -L https://fly.io/install.sh | sh
+fly auth login
+fly launch --copy-config --no-deploy   # uses the bundled fly.toml
+fly deploy
+```
+
+The first build downloads the Android build-tools, so it takes a few minutes.
+Give the machine at least 1 GB of memory; apktool needs the headroom on larger
+APKs. After deploy, `fly open` shows the patcher at its public https URL.
+
+To run the same image anywhere else with Docker:
+
+```bash
+docker build -t wwpatcher .
+docker run -p 8080:8080 wwpatcher
+```

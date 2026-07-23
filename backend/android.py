@@ -18,11 +18,13 @@ def _tool(name: str) -> str | None:
     found = shutil.which(name)
     if found:
         return found
-    for base in ("/opt/homebrew/share/android-commandlinetools/build-tools",
-                 os.path.expanduser("~/Library/Android/sdk/build-tools")):
-        pass
-    for base in ("/opt/homebrew/share/android-commandlinetools/build-tools",
-                 os.path.expanduser("~/Library/Android/sdk/build-tools")):
+    bases = ["/opt/homebrew/share/android-commandlinetools/build-tools",
+             os.path.expanduser("~/Library/Android/sdk/build-tools")]
+    for env in ("ANDROID_SDK_ROOT", "ANDROID_HOME"):
+        root = os.environ.get(env)
+        if root:
+            bases.append(os.path.join(root, "build-tools"))
+    for base in bases:
         if os.path.isdir(base):
             for ver in sorted(os.listdir(base), reverse=True):
                 cand = os.path.join(base, ver, name)
